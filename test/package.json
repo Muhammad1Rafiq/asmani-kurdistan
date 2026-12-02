@@ -1,0 +1,6 @@
+{
+  "name": "asmani-kurdistan-test",
+  "private": true,
+  "description": "Local copy of CesiumJS so the headless test can run without the CDN or Google tiles",
+  "dependencies": { "cesium": "1.145.0" }
+}

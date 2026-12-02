@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>بەڕێوەبردن · ئاسمانی کوردستان</title>
+<link rel="stylesheet" href="/admin/admin.css">
+<script src="/admin/admin.js" defer></script>
+</head>
+<body>
+
+<section id="login" class="loginWrap" hidden>
+  <form id="fLogin" class="card loginCard" autocomplete="on">
+    <h1>بەڕێوەبردن</h1>
+    <p class="dim">ئاسمانی کوردستان</p>
+    <label>ناوی بەکارهێنەر<input name="username" autocomplete="username" required dir="ltr"></label>
+    <label>وشەی نهێنی<input name="password" type="password" autocomplete="current-password" required dir="ltr"></label>
+    <label>کۆدی ٦ ژمارەیی (Authenticator)<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required dir="ltr" class="code"></label>
+    <div id="loginMsg" class="msg err" hidden></div>
+    <button class="btn sun" type="submit">چوونەژوورەوە</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="brandRow"><b>ئاسمانی کوردستان</b><span class="dim">بەڕێوەبردن</span><span id="envTag" class="tag"></span></div>
+    <nav id="tabs">
+      <button data-tab="dash" class="on">سەرەکی</button>
+      <button data-tab="users">بەکارهێنەران</button>
+      <button data-tab="pays">پارەدانەکان</button>
+      <button data-tab="settings">نرخ و ڕێکخستن</button>
+      <button data-tab="audit">تۆمار</button>
+    </nav>
+    <button id="btnLogout" class="btn">چوونەدەرەوە</button>
+  </header>
+
+  <main>
+    <section id="tab-dash">
+      <div class="kpis" id="kpis"></div>
+      <div class="card">
+        <div class="cardHead">
+          <h2>٣٠ ڕۆژی ڕابردوو</h2>
+          <div class="seg" id="seriesSeg">
+            <button data-s="revenue" class="on">پارەی وەرگیراو</button>
+            <button data-s="roots">سەشنی گووگڵ</button>
+            <button data-s="seconds">کاتژمێری فڕین</button>
+            <button data-s="signups">ئەکاونتی نوێ</button>
+            <button data-s="tilePeak">زۆرترین تایل لە خولەکێکدا</button>
+            <button data-s="tileAvg">تێکڕای تایلی یاریزان</button>
+          </div>
+        </div>
+        <div id="chart" class="chart"></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h2>پارە و قازانج</h2><dl class="kv" id="moneyKv"></dl></div>
+        <div class="card"><h2>گووگڵ و نرخ</h2><dl class="kv" id="googleKv"></dl></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h2>داوای تایل بەپێی یاریزان</h2><dl class="kv" id="tilesKv"></dl></div>
+        <div class="card"><h2>زۆرترین داوای تایل (٣٠ ڕۆژ)</h2><div class="tableWrap"><table id="tileTop"><tbody></tbody></table></div></div>
+      </div>
+    </section>
+
+    <section id="tab-users" hidden>
+      <div class="toolbar">
+        <input id="uSearch" type="search" placeholder="گەڕان: ئیمەیڵ، ناو، ژمارە">
+        <select id="uSort">
+          <option value="recent">نوێترین</option>
+          <option value="seen">دوایین سەردان</option>
+          <option value="paid">زۆرترین پارەدان</option>
+          <option value="balance">زۆرترین کریدیت</option>
+          <option value="usage">زۆرترین فڕین</option>
+          <option value="tiles">زۆرترین تایل لە خولەکێکدا</option>
+        </select>
+        <span id="uCount" class="dim"></span>
+      </div>
+      <div class="tableWrap"><table id="uTable"><thead><tr>
+        <th>#</th><th>بەکارهێنەر</th><th>پارەی داوە</th><th>کریدیت</th><th>فڕین</th><th>سەشن</th><th>تایل/خولەک</th><th>تێچووی گووگڵ</th><th>دوایین سەردان</th><th>دۆخ</th>
+      </tr></thead><tbody></tbody></table></div>
+      <div class="pager"><button class="btn" id="uPrev">پێشتر</button><button class="btn" id="uNext">دواتر</button></div>
+    </section>
+
+    <section id="tab-pays" hidden>
+      <div class="toolbar">
+        <select id="pStatus">
+          <option value="">هەموو</option>
+          <option value="paid">دراوە</option>
+          <option value="created">چاوەڕوان</option>
+          <option value="failed">سەرنەکەوتوو</option>
+        </select>
+      </div>
+      <div class="tableWrap"><table id="pTable"><thead><tr>
+        <th>کات</th><th>بەکارهێنەر</th><th>بڕ</th><th>کریدیت</th><th>کۆمیشنی Wayl</th><th>شێواز</th><th>دۆخ</th><th>ژمارەی پارەدان</th><th></th>
+      </tr></thead><tbody></tbody></table></div>
+      <div class="pager"><button class="btn" id="pPrev">پێشتر</button><button class="btn" id="pNext">دواتر</button></div>
+    </section>
+
+    <section id="tab-settings" hidden>
+      <form id="fSettings" class="card settings">
+        <h2>کاتی بەخۆڕایی</h2>
+        <div class="fields">
+          <label>خولەک بەبێ ئەکاونت<input name="freeAnonMinutes" type="number" min="0" step="1"></label>
+          <label>خولەکی زیاتر دوای دروستکردنی ئەکاونت<input name="freeAccountMinutes" type="number" min="0" step="1"></label>
+        </div>
+        <h2>تێچوو و قازانج</h2>
+        <div class="fields">
+          <label>نرخی یەک سەشنی گووگڵ (دۆلار)<input name="googleRootUsd" type="number" min="0" step="0.0001"><small>ئێستا: ٦ دۆلار بۆ هەر ١٠٠٠ سەشن = 0.006</small></label>
+          <label>نرخی دۆلار بە دینار<input name="usdToIqd" type="number" min="500" step="10"></label>
+          <label>قازانجی تۆ (٪)<input name="minProfitPct" type="number" min="0" step="1"><small>لە گەورەترین پاکێجیشدا ئەم قازانجە دەمێنێتەوە</small></label>
+          <label>نرخی زیادە بۆ هەر کاتژمێرێک فڕین (دینار)<input name="pricePerHourIqd" type="number" min="0" step="10"><small>0 = تەنها تێچووی گووگڵ + قازانج</small></label>
+          <label>تێکڕای درێژی سەشن (کاتژمێر)<input name="avgSessionHours" type="number" min="0.05" max="3" step="0.05"><small>تەنها بۆ خەمڵاندنی "≈ چەند کاتژمێر"</small></label>
+        </div>
+        <h2>پاکێجەکان</h2>
+        <div id="pkgRows" class="pkgRows"></div>
+        <h2>خێرایی فڕۆکە</h2>
+        <div class="fields">
+          <label>ئاستەکانی خێرایی (کم/کاتژمێر)<input name="speedLevels" type="text" inputmode="numeric" dir="ltr" placeholder="950, 1500, 2000, …, 5000"><small>یەکەمیان لە سەرەتاوە؛ هەر جارێک کاتی خوارەوە فڕی، دانەی دواتر دەکرێتەوە. زۆرترین ٥٠٠٠</small></label>
+          <label>کاتژمێر فڕین بۆ هەر ئاستێک<input name="speedStepHours" type="number" min="0" max="1000" step="0.5"><small>0 = هەموو ئاستەکان یەکسەر کراوەن</small></label>
+        </div>
+        <h2>پاراستن</h2>
+        <div class="fields">
+          <label>سنووری ڕۆژانەی سەشنی گووگڵ<input name="dailyRootCap" type="number" min="0" max="10000" step="1"><small>سنووری گووگڵ خۆی ١٠,٠٠٠ ـە لە ڕۆژێکدا</small></label>
+          <label>کەمترین کاتی دووبارە بەکارهێنانی سەشن (خولەک)<input name="rootReuseMinutes" type="number" min="5" max="175" step="5"></label>
+          <label>ئامێری نوێی بەخۆڕایی بۆ هەر IP لە ڕۆژێکدا<input name="anonDevicesPerIpDay" type="number" min="0" step="1"></label>
+        </div>
+        <h2>سنووری تایلەکانی گووگڵ</h2>
+        <div class="fields">
+          <label>سنووری گووگڵ لە خولەکێکدا<input name="tileQuotaPerMin" type="number" min="1000" step="1000"><small>"3D Tiles renderer requests per minute" لە Google Cloud Console → Quotas. هەر کاتێک گووگڵ زیادی کرد، لێرەش بیگۆڕە</small></label>
+          <label>چەند لەسەدی سنوورەکە بەکاربهێنرێت (٪)<input name="tileQuotaUsePct" type="number" min="10" max="100" step="5"></label>
+          <label>زۆرترین بۆ یەک یاریزان (تایل لە خولەکێکدا)<input name="tileBudgetMax" type="number" min="60" step="100"></label>
+          <label>کەمترین بۆ یەک یاریزان (تایل لە خولەکێکدا)<input name="tileBudgetMin" type="number" min="0" step="10"><small>کاتێک یاریزان زۆرن، سنوورەکە بە یەکسانی دابەش دەکرێت</small></label>
+        </div>
+        <div id="setMsg" class="msg" hidden></div>
+        <div class="row"><button class="btn sun" type="submit">پاشەکەوتکردن</button></div>
+        <div id="pricePreview" class="preview"></div>
+      </form>
+    </section>
+
+    <section id="tab-audit" hidden>
+      <div class="tableWrap"><table id="aTable"><thead><tr><th>کات</th><th>ئەدمین</th><th>کار</th><th>لەسەر</th><th>وردەکاری</th></tr></thead><tbody></tbody></table></div>
+    </section>
+  </main>
+</div>
+
+<div id="drawer" class="drawer" hidden>
+  <div class="drawerCard card">
+    <div class="cardHead"><h2 id="dTitle"></h2><button class="btn" id="dClose">داخستن</button></div>
+    <dl class="kv" id="dInfo"></dl>
+    <div class="actions">
+      <form id="fCredit" class="inline">
+        <input name="amount" type="number" step="1" placeholder="بڕی کریدیت (+/−)" required>
+        <input name="note" placeholder="هۆکار" maxlength="200" required>
+        <button class="btn sun" type="submit">زیادکردن/کەمکردن</button>
+      </form>
+      <form id="fFree" class="inline">
+        <input name="minutes" type="number" min="0" step="1" placeholder="خولەکی بەخۆڕایی" required>
+        <button class="btn" type="submit">دانان</button>
+      </form>
+      <button class="btn danger" id="btnBan"></button>
+    </div>
+    <div id="dMsg" class="msg" hidden></div>
+    <h3>پارەدانەکان</h3><div class="tableWrap"><table id="dPays"><tbody></tbody></table></div>
+    <h3>جووڵەی کریدیت</h3><div class="tableWrap"><table id="dLedger"><tbody></tbody></table></div>
+    <h3>فڕین بەپێی ڕۆژ</h3><div class="tableWrap"><table id="dUsage"><tbody></tbody></table></div>
+    <h3>داوای تایل بەپێی ڕۆژ</h3><div class="tableWrap"><table id="dTiles"><tbody></tbody></table></div>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+</body>
+</html>

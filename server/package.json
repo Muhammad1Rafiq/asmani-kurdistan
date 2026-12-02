@@ -1,0 +1,27 @@
+{
+  "name": "asmani-kurdistan-server",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Accounts, free minutes, Wayl payments, metered Google 3D Tiles sessions and the admin panel for Asmani Kurdistan",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --env-file=.env.dev src/index.js",
+    "local": "node --env-file=.env.local src/index.js",
+    "cli": "node src/cli.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@fastify/cookie": "11.1.3",
+    "@fastify/rate-limit": "11.2.1",
+    "@fastify/websocket": "11.3.1",
+    "better-sqlite3": "13.0.3",
+    "fastify": "5.12.5",
+    "jose": "6.2.12",
+    "qrcode": "1.5.4"
+  }
+}

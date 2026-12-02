@@ -1,0 +1,25 @@
+# secrets: never commit
+config/maps_key.txt
+.env
+
+# test tooling
+test/node_modules/
+test/shots/
+__pycache__/
+
+# server
+server/node_modules/
+server/data/
+server/.env*
+deploy/.env
+
+# your own branding and licensed files (kept locally, never published)
+assets/logo/custom.*
+assets/fonts/arkan/*.woff2
+!server/.env.local.example
+
+# build output (python tools/build.py)
+dist/
+
+# promo pictures for social media (copies; the README uses docs/img)
+promo/

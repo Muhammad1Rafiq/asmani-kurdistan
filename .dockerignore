@@ -1,0 +1,10 @@
+**/node_modules
+**/.env
+**/.env.*
+!deploy/.env.example
+config/
+server/data/
+test/
+dist/
+.git/
+docs/
