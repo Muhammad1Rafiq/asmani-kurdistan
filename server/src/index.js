@@ -16,6 +16,9 @@ function cleanup() {
   const t = now();
   db.prepare("DELETE FROM sessions WHERE expires_at < ?").run(t);
   db.prepare("DELETE FROM admin_sessions WHERE expires_at < ?").run(t);
+  // devices that never signed in and left (mostly bots/crawlers, which get a new device on every request)
+  db.prepare(`DELETE FROM devices WHERE user_id IS NULL AND bonus_user_id IS NULL AND last_seen < ?
+              AND NOT EXISTS (SELECT 1 FROM tile_sessions ts WHERE ts.device_id = devices.id)`).run(t - 2 * 86400e3);
   // the tileset JSON is only needed while the Google session is alive
   db.prepare("UPDATE tile_sessions SET json = '' WHERE created_at < ? AND json != ''").run(t - 24 * 3600e3);
 }

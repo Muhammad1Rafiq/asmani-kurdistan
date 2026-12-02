@@ -72,7 +72,7 @@ loaders.dash = async () => {
   summary = r.data; const m = summary.money, g = summary.google, u = summary.users, f = summary.flight;
   const k = (l, v, s, cls) => el("div", { class: "kpi " + (cls || "") }, el("span", { class: "l", text: l }), el("span", { class: "v" }, v), s ? el("span", { class: "s" }, s) : null);
   $("kpis").replaceChildren(
-    k("ئێستا ئۆنلاین", numEl(summary.online.online), `کۆی سەردانکەران: ${fmt(summary.online.visitors)}`),
+    k("ئێستا ئۆنلاین", numEl(summary.online.online), `کۆی یاریزانان: ${fmt(summary.online.visitors)}`),
     k("بەکارهێنەران", numEl(u.total), `ئەمڕۆ +${fmt(u.today)} · ئەم هەفتەیە +${fmt(u.week)}`),
     k("پارەی وەرگیراو (دینار)", numEl(m.revenue), `ئەمڕۆ: ${fmt(m.revenueToday)} · ${fmt(m.payments)} پارەدان · ${fmt(u.payers)} کڕیار`),
     k("قازانجی ڕاستەقینە (دینار)", numEl(m.profitRealized), "لەسەر ئەو کریدیتەی بەکارهاتووە", m.profitRealized >= 0 ? "good" : "warn"),

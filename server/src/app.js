@@ -105,10 +105,11 @@ export function startSession(reply, req, userId, deviceId) {
   reply.setCookie(COOKIE.session, issueSession(req, userId, deviceId), cookieOpts(SESSION_DAYS * 86400));
 }
 
+// Only real players count: Gmail accounts, not device cookies (bots and crawlers make a new device on every request).
 export function onlineStats() {
   return {
-    online: db.prepare("SELECT COUNT(*) n FROM devices WHERE last_seen > ?").get(now() - 90e3).n,
-    visitors: db.prepare("SELECT COUNT(*) n FROM devices").get().n,
+    online: db.prepare("SELECT COUNT(*) n FROM users WHERE status = 'active' AND last_seen > ?").get(now() - 90e3).n,
+    visitors: db.prepare("SELECT COUNT(*) n FROM users WHERE status = 'active'").get().n,
   };
 }
 
